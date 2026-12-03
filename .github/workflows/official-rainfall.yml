@@ -1,0 +1,47 @@
+name: Refresh official rainfall grids
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 1,7,13,19 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/official-rainfall.yml'
+      - 'scripts/official_forecast.py'
+permissions:
+  contents: write
+concurrency:
+  group: official-rainfall
+  cancel-in-progress: false
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install official data decoder
+        run: python -m pip install numpy requests eccodes ecmwf-opendata
+      - name: Fetch and validate each official model
+        shell: bash
+        run: |
+          set +e
+          python scripts/official_forecast.py gfs
+          gfs_status=$?
+          python scripts/official_forecast.py ifs
+          ifs_status=$?
+          echo "GFS status: $gfs_status; IFS status: $ifs_status"
+          if [ "$gfs_status" -ne 0 ]; then echo "::warning::GFS failed; previous validated run retained"; fi
+          if [ "$ifs_status" -ne 0 ]; then echo "::warning::IFS failed; previous validated run retained"; fi
+          if [ "$gfs_status" -ne 0 ] && [ "$ifs_status" -ne 0 ]; then exit 1; fi
+      - name: Publish verified data to repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add official-data
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh validated official forecast grids"
+          git pull --rebase origin main
+          git push origin HEAD:main

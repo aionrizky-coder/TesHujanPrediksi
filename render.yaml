@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: rainforecast-indonesia
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: RAIN_DAILY_POINT_LIMIT
+        value: '6000'

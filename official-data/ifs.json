@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "model": "ifs",
-  "run_utc": "2026-12-06T06:00:00+00:00",
-  "created_utc": "2026-12-06T14:26:40.114264+00:00",
+  "run_utc": "2026-12-06T18:00:00+00:00",
+  "created_utc": "2026-12-07T02:40:31.504795+00:00",
   "institution": "ECMWF",
   "grid": "official regular_ll 0.25 degree",
   "unit": "mm",
@@ -30,12 +30,12 @@
     90
   ],
   "encoding": "float32 little-endian; NaN=NoData; time, south-to-north lat, west-to-east lon",
-  "file": "ifs-2026120606-8d8cf0987ba5.bin",
-  "sha256": "8d8cf0987ba5a34429017abe20c18198bb2c0f2702d1691c81b026b6cbc42f0a",
+  "file": "ifs-2026120618-49ac93d0bcbc.bin",
+  "sha256": "49ac93d0bcbc65edbba921d03e0830cac6b609fee71338b3871f34af3cbf50af",
   "sources": [
     "ECMWF Open Data IFS 0p25 tp; mirror=aws"
   ],
   "quality": "GRIB run, time, grid and units validated; negatives below -0.01 mm marked NoData",
   "horizon_hours": 90,
-  "valid_cells": 233209
+  "valid_cells": 233959
 }
